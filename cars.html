@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Car Listings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="container">
+
+<h1>Available Cars</h1>
+
+<div class="filters">
+
+<input type="text" id="searchInput" placeholder="Search Car">
+
+<select id="brandFilter">
+<option value="">All Brands</option>
+<option>BMW</option>
+<option>Audi</option>
+<option>Mercedes</option>
+<option>Porsche</option>
+</select>
+
+<select id="fuelFilter">
+<option value="">All Fuel Types</option>
+<option>Petrol</option>
+<option>Diesel</option>
+<option>Electric</option>
+</select>
+
+<select id="transmissionFilter">
+<option value="">All</option>
+<option>Automatic</option>
+<option>Manual</option>
+</select>
+
+</div>
+
+<div id="carsContainer" class="cars-grid">
+
+<div class="car-card" data-brand="BMW" data-fuel="Electric" data-transmission="Automatic">
+<img src="https://cdn.pixabay.com/photo/2017/03/27/14/56/auto-2179220_1280.png">
+<h3>BMW i4</h3>
+<p>$150/day</p>
+<a href="details.html">View Details</a>
+</div>
+
+<div class="car-card" data-brand="Audi" data-fuel="Petrol" data-transmission="Automatic">
+<img src="https://cdn.pixabay.com/photo/2012/05/29/00/43/car-49278_1280.jpg">
+<h3>Audi A7</h3>
+<p>$130/day</p>
+<a href="details.html">View Details</a>
+</div>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

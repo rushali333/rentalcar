@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRW Premium Car Rental</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b0c4f;
+color:#111;
+}
+
+.container{
+width:90%;
+max-width:1400px;
+margin:auto;
+}
+
+.navbar{
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+background:#190a45;
+padding:15px 30px;
+border-radius:50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:999;
+box-shadow:0 10px 30px rgba(246, 240, 240, 0.1);
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+}
+
+.logo span{
+color:#6C8BFF;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#f0e6e6;
+font-weight:500;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+}
+
+.hero-content{
+width:90%;
+margin:auto;
+color:white;
+}
+
+.hero h1{
+font-size:70px;
+line-height:1;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:500px;
+margin-bottom:30px;
+}
+
+.hero-btn{
+padding:15px 35px;
+background:#182a6b;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.booking-box{
+margin-top:-80px;
+background:rgb(246, 241, 241);
+padding:25px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.1);
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+position:relative;
+z-index:10;
+}
+
+.booking-box input,
+.booking-box select{
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+outline:none;
+}
+
+.search-btn{
+background:#6C8BFF;
+color:rgb(237, 235, 235);
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.section{
+padding:100px 0;
+}
+
+.section-title{
+font-size:50px;
+font-weight:800;
+margin-bottom:40px;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.category-card{
+position:relative;
+height:350px;
+overflow:hidden;
+border-radius:20px;
+cursor:pointer;
+}
+
+.category-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.category-card:hover img{
+transform:scale(1.1);
+}
+
+.category-card h3{
+position:absolute;
+top:20px;
+left:20px;
+color:white;
+font-size:30px;
+}
+
+.cars-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.car-card{
+background:rgb(152, 152, 153);
+padding:20px;
+border-radius:20px;
+transition:.4s;
+}
+
+.car-card:hover{
+transform:translateY(-10px);
+}
+
+.car-card img{
+width:100%;
+height:180px;
+object-fit:contain;
+}
+
+.car-card h3{
+margin:15px 0;
+}
+
+.price{
+font-size:22px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.details{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+color:#f3e9e9;
+margin-bottom:20px;
+}
+
+.book-btn{
+width:100%;
+padding:12px;
+border:none;
+background:#1d3cae;
+color:rgb(246, 236, 236);
+border-radius:10px;
+cursor:pointer;
+}
+
+.offer{
+background:#0d0d14;
+color:rgb(228, 225, 235);
+padding:80px 0;
+}
+
+.offer-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+}
+
+.offer-text h2{
+font-size:60px;
+}
+
+.offer-text span{
+color:#6C8BFF;
+}
+
+.offer img{
+width:550px;
+max-width:100%;
+}
+
+.footer{
+background:white;
+padding:60px 0;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.footer h3{
+margin-bottom:20px;
+}
+
+.footer a{
+display:block;
+margin-bottom:10px;
+color:#0c0c0c;
+text-decoration:none;
+}
+
+.copyright{
+text-align:center;
+padding-top:30px;
+color:#390f0f;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:45px;
+}
+
+.section-title{
+font-size:35px;
+}
+
+.offer-text h2{
+font-size:40px;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+R<span>RW</span>
+</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Fleet</a>
+<a href="#">About</a>
+<a href="#">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Premium Car<br>Rental</h1>
+
+<p>
+Drive luxury, comfort and performance.
+Choose from our exclusive fleet of premium vehicles.
+</p>
+
+<button class="hero-btn">Book Now</button>
+
+</div>
+
+</section>
+
+<div class="container">
+
+<div class="booking-box">
+
+<input type="text" placeholder="Pick-up Location">
+
+<input type="date">
+
+<input type="date">
+
+<select>
+<option>Brand</option>
+<option>BMW</option>
+<option>Audi</option>
+<option>Mercedes</option>
+<option>Porsche</option>
+</select>
+
+<button class="search-btn">Search</button>
+
+</div>
+
+</div>
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Car Category</h2>
+
+<div class="category-grid">
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8">
+<h3>Mercedes</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1502877338535-766e1452684a">
+<h3>Audi</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1555215695-3004980ad54e">
+<h3>BMW</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+<h3>Porsche</h3>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Trending Vehicles</h2>
+
+<div class="cars-grid">
+
+<div class="car-card">
+<img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="BMW">
+<h3>BMW i4</h3>
+<div class="price">$150/day</div>
+
+<div class="details">
+<span>Electric</span>
+<span>5 Seats</span>
+<span>Auto</span>
+</div>
+
+<button class="book-btn">Book Now</button>
+</div>
+
+<div class="car-card">
+<img src="https://images.pexels.com/photos/244206/pexels-photo-244206.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Audi">
+<h3>Audi A7</h3>
+<div class="price">$130/day</div>
+
+<div class="details">
+<span>Petrol</span>
+<span>5 Seats</span>
+<span>Auto</span>
+</div>
+
+<button class="book-btn">Book Now</button>
+</div>
+
+<div class="car-card">
+<img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mercedes">
+<h3>Mercedes GLE</h3>
+<div class="price">$140/day</div>
+
+<div class="details">
+<span>Diesel</span>
+<span>7 Seats</span>
+<span>Auto</span>
+</div>
+
+<button class="book-btn">Book Now</button>
+</div>
+
+<div class="car-card">
+<img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Porsche">
+<h3>Porsche 911</h3>
+<div class="price">$180/day</div>
+
+<div class="details">
+<span>Petrol</span>
+<span>2 Seats</span>
+<span>Auto</span>
+</div>
+
+<button class="book-btn">Book Now</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="offer">
+
+<div class="container">
+
+<div class="offer-content">
+
+<div class="offer-text">
+<h2>Book Tesla With<br><span>50% Discount</span></h2>
+<button class="hero-btn">Book Now</button>
+</div>
+
+<img src="https://images.pexels.com/photos/799443/pexels-photo-799443.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tesla">
+<img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mercedes">
+
+<img src="https://images.pexels.com/photos/244206/pexels-photo-244206.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Audi">
+
+<img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="BMW">
+
+<img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Porsche">
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<h3>RRW Rental</h3>
+<p>Luxury Car Rental Platform</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a href="#">Home</a>
+<a href="#">Fleet</a>
+<a href="#">About</a>
+<a href="#">Contact</a>
+</div>
+
+<div>
+<h3>Services</h3>
+<a href="#">Airport Pickup</a>
+<a href="#">Luxury Rental</a>
+<a href="#">Corporate Rental</a>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>info@rrwrental.com</p>
+<p>+91 9876543210</p>
+<p>+Nagpur Maharashtra 441501 </p>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 RRW Premium Car Rental. All Rights Reserved.
+
